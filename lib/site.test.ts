@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {CASES, hasRowParallax, whatsappUrl, SITE} from './site';
+import {CASES, hasParallax, whatsappUrl, SITE} from './site';
 
 describe('case studies', () => {
   it('only active cases are exposed (aldarb is paused)', () => {
@@ -14,9 +14,9 @@ describe('case studies', () => {
       expect(c.ar.summary.length).toBeGreaterThan(10);
     }
   });
-  it('extramarket row has parallax off, all other active cases keep it', () => {
+  it('extramarket has parallax off, all other active cases keep it', () => {
     for (const c of CASES) {
-      expect(hasRowParallax(c)).toBe(c.slug !== 'extramarket');
+      expect(hasParallax(c)).toBe(c.slug !== 'extramarket');
     }
   });
 });
