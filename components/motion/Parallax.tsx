@@ -3,12 +3,13 @@
 import type {ReactNode} from 'react';
 import {useRef} from 'react';
 import {motion} from 'motion/react';
-import {useParallax} from '@/lib/hooks/useParallax';
+import {parallaxOverscan, useParallax} from '@/lib/hooks/useParallax';
 
 // Parallax image frame. The outer box owns the aspect-ratio + rounding +
-// overflow-hidden (via className); the inner layer is oversized (-inset-y-15%)
-// so the vertical travel never reveals an edge. Children should fill it
-// (h-full w-full object-cover).
+// overflow-hidden (via className); the inner layer is oversized top and bottom
+// by just enough for `speed` (parallaxOverscan) so the vertical travel never
+// reveals an edge while keeping as much of the image visible as possible.
+// Children should fill it (h-full w-full object-cover).
 export default function Parallax({
   speed = 0.08,
   className = '',
@@ -20,9 +21,10 @@ export default function Parallax({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const y = useParallax(ref, speed);
+  const edge = `-${parallaxOverscan(speed) * 100}%`;
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
-      <motion.div style={{y}} className="absolute inset-x-0 -inset-y-[15%]">
+      <motion.div style={{y, top: edge, bottom: edge}} className="absolute inset-x-0">
         {children}
       </motion.div>
     </div>

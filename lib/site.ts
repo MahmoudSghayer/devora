@@ -164,7 +164,7 @@ const ALL_CASES = [
     active: true,
     domain: 'extramarket.store',
     href: 'https://extramarket.store',
-    image: '/images/extramarket.png',
+    image: '/images/extramarket-hero.png',
     en: {
       industry: 'Café · Drinks · Market',
       tags: 'Loyalty · E-commerce · Social media',
