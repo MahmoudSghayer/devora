@@ -7,7 +7,7 @@ import ArrowLink from '@/components/ui/ArrowLink';
 import Reveal from '@/components/motion/Reveal';
 import TiltCard from '@/components/motion/TiltCard';
 import Parallax from '@/components/motion/Parallax';
-import {CASES} from '@/lib/site';
+import {CASES, hasParallax} from '@/lib/site';
 
 /**
  * Section 5: the live client products (active CASES). Screenshot cards tilt with the
@@ -34,6 +34,15 @@ export default function SelectedWork() {
         <ul className="mt-10 grid gap-6 nav:mt-14 nav:grid-cols-2 nav:gap-8">
           {CASES.map((c, i) => {
             const copy = c[locale];
+            const cardImage = c.image ? (
+              <Image
+                src={c.image}
+                alt={t('sw_image_alt', {domain: c.domain})}
+                fill
+                sizes="(max-width: 920px) 100vw, 640px"
+                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+              />
+            ) : null;
             return (
               <li key={c.slug} className={i % 2 === 1 ? 'nav:mt-16' : undefined}>
                 <Reveal index={i % 2} className="h-full">
@@ -46,16 +55,14 @@ export default function SelectedWork() {
                         className="group block"
                       >
                         <div className="relative aspect-[16/10] overflow-hidden border-b border-border-card bg-surface">
-                          {c.image ? (
-                            <Parallax speed={0.05} className="size-full">
-                              <Image
-                                src={c.image}
-                                alt={t('sw_image_alt', {domain: c.domain})}
-                                fill
-                                sizes="(max-width: 920px) 100vw, 640px"
-                                className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-                              />
-                            </Parallax>
+                          {cardImage ? (
+                            hasParallax(c) ? (
+                              <Parallax speed={0.05} className="size-full">
+                                {cardImage}
+                              </Parallax>
+                            ) : (
+                              cardImage
+                            )
                           ) : (
                             <div className="flex size-full flex-col justify-between bg-[radial-gradient(70%_80%_at_20%_10%,color-mix(in_oklab,var(--color-amber)_14%,transparent),transparent_70%)] p-8">
                               <span aria-hidden className="u-mono font-mono text-xs uppercase tracking-[0.22em] text-faint">

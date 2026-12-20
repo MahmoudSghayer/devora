@@ -4,7 +4,7 @@ import Reveal from '@/components/motion/Reveal';
 import Parallax from '@/components/motion/Parallax';
 import SiteImage from '@/components/ui/SiteImage';
 import ArrowLink from '@/components/ui/ArrowLink';
-import type {CaseStudy} from '@/lib/site';
+import {hasParallax, type CaseStudy} from '@/lib/site';
 
 // Case-study detail. The bilingual narrative lives in lib/site.ts (typed,
 // no runtime translation lookups) so it stays with the case data.
@@ -23,6 +23,23 @@ export default function CaseStudyDetail({
     {label: w('detail_approach'), body: copy.approach},
     {label: w('detail_outcome'), body: copy.outcome},
   ];
+
+  const siteImage = (
+    <SiteImage
+      src={data.image}
+      alt={`${data.domain} — website`}
+      label={data.domain}
+    />
+  );
+  const image = hasParallax(data) ? (
+    <Parallax speed={0.06} className="aspect-[16/9] rounded-card">
+      {siteImage}
+    </Parallax>
+  ) : (
+    <div className="relative aspect-[16/9] overflow-hidden rounded-card">
+      {siteImage}
+    </div>
+  );
 
   return (
     <>
@@ -62,13 +79,7 @@ export default function CaseStudyDetail({
       <section className="border-b border-border">
         <Container className="py-16">
           <Reveal>
-            <Parallax speed={0.06} className="aspect-[16/9] rounded-card">
-              <SiteImage
-                src={data.image}
-                alt={`${data.domain} — website`}
-                label={data.domain}
-              />
-            </Parallax>
+            {image}
           </Reveal>
         </Container>
       </section>
