@@ -171,7 +171,7 @@ const ALL_CASES = [
       summary:
         'A loyalty card in the customer’s phone wallet, the market’s own online store with delivery and a choice of paying online or in cash, and an Instagram page run day to day — one system for a coffee, drinks and market spot in Majd al-Krum.',
       challenge:
-        'A local market’s regulars, orders and audience lived in separate places: loyalty cards on paper or plastic that get lost, orders arriving by phone and messages, and an Instagram page that rarely got consistent attention. Nothing connected them, so each piece did less than it could.',
+        'A place that is a coffee stop, a drinks counter and a neighbourhood market, open late, needs more than its doorway trade: a way to keep regulars coming back across all three, a way to sell beyond the counter, and a presence people can find and follow. Those work best as one joined-up system rather than three separate tools.',
       approach:
         'We joined the three up. The loyalty card sits in Apple Wallet or Google Wallet on the customer’s phone, so there is nothing to carry and no app to download. The store is the market’s own rather than a marketplace listing, with delivery and a choice of paying online or in cash on delivery. And the Instagram page is run day to day, with content and growth aimed at bringing people to the store.',
       outcome:
@@ -183,7 +183,7 @@ const ALL_CASES = [
       summary:
         'بطاقة ولاءٍ داخل محفظة هاتف الزبون، ومتجرٌ إلكتروني خاص بالماركت مع توصيلٍ ودفعٍ إلكتروني أو نقدًا، وصفحة إنستغرام تُدار يوميًا — منظومة واحدة لمكانٍ يجمع القهوة والمشروبات والماركت في مجد الكروم.',
       challenge:
-        'كان زبائن الماركت وطلباته وجمهوره في أماكن متفرّقة: بطاقات ولاءٍ ورقية أو بلاستيكية تضيع، وطلباتٌ تصل بالهاتف والرسائل، وصفحة إنستغرام لا تنال اهتمامًا منتظمًا. ولم يربط بينها شيء، فكان كلٌّ منها يُنجز أقلّ مما يستطيع.',
+        'مكانٌ يجمع محطةَ قهوة وركنَ مشروبات وماركتًا للحيّ، ويبقى مفتوحًا حتى ساعةٍ متأخرة، يحتاج إلى أكثر ممّا يأتيه من الباب: طريقةٍ تُعيد الزبائن الدائمين إليه في الثلاثة معًا، وطريقةٍ للبيع أبعد من حدود المحلّ، وحضورٍ يجده الناس ويتابعونه. وتعمل هذه كلّها على أفضل وجه حين تكون منظومةً واحدة مترابطة، لا ثلاث أدواتٍ منفصلة.',
       approach:
         'ربطنا الأجزاء الثلاثة معًا. بطاقة الولاء تقيم في محفظة «آبل» أو «غوغل» على هاتف الزبون، فلا شيء يُحمَل ولا تطبيق يُنزَّل. والمتجر ملكٌ للماركت نفسه لا إدراجٌ في سوقٍ مشتركة، مع توصيلٍ وخيارٍ بين الدفع إلكترونيًا أو نقدًا عند الاستلام. وتُدار صفحة إنستغرام يومًا بيوم، بمحتوًى ونموٍّ غايتهما أن يأتي الناس إلى المتجر.',
       outcome:
