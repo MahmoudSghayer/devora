@@ -4,7 +4,7 @@ import Reveal from '@/components/motion/Reveal';
 import Parallax from '@/components/motion/Parallax';
 import SiteImage from '@/components/ui/SiteImage';
 import {Link} from '@/i18n/navigation';
-import {CASES} from '@/lib/site';
+import {CASES, hasRowParallax} from '@/lib/site';
 
 // Alternating case-study row. `reverse` flips BOTH the column ratio
 // (7fr/5fr ↔ 5fr/7fr) and the DOM order (image-first ↔ meta-first), exactly
@@ -22,14 +22,21 @@ export default function CaseStudyRow({
   const copy = data[locale];
   const num = String(index + 1).padStart(2, '0');
 
-  const image = (
+  const siteImage = (
+    <SiteImage
+      src={data.image}
+      alt={`${data.domain} — website`}
+      label={data.domain}
+    />
+  );
+  const image = hasRowParallax(data) ? (
     <Parallax speed={0.08} className="glass aspect-[4/3] rounded-card">
-      <SiteImage
-        src={data.image}
-        alt={`${data.domain} — website`}
-        label={data.domain}
-      />
+      {siteImage}
     </Parallax>
+  ) : (
+    <div className="glass relative aspect-[4/3] overflow-hidden rounded-card">
+      {siteImage}
+    </div>
   );
 
   const meta = (

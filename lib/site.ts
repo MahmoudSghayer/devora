@@ -165,6 +165,9 @@ const ALL_CASES = [
     domain: 'extramarket.store',
     href: 'https://extramarket.store',
     image: '/images/extramarket-hero.png',
+    // Full-viewport hero with buttons at the bottom: the 4:3 row's parallax
+    // overscan would clip them, so the /work row shows it without parallax.
+    rowParallax: false,
     en: {
       industry: 'Café · Drinks · Market',
       tags: 'Loyalty · E-commerce · Social media',
@@ -196,3 +199,8 @@ const ALL_CASES = [
 export const CASES = ALL_CASES.filter((c) => c.active);
 
 export type CaseStudy = (typeof ALL_CASES)[number];
+
+/** Whether the /work row animates the image with parallax (default true). */
+export function hasRowParallax(c: CaseStudy): boolean {
+  return !('rowParallax' in c && c.rowParallax === false);
+}
