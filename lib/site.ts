@@ -30,7 +30,8 @@ export const SOCIALS = [
 
 // Case studies. `slug`, `domain`, `href`, `image` are real (live client sites).
 // The bilingual narrative (challenge/approach/outcome) is qualitative and honest
-// — no invented metrics. The two newest sites (rabea.art, kareem.video) were checked against the live pages in Nov 2026.
+// — no invented metrics. The newer sites (rabea.art, kareem.video) were checked against the live pages in Nov 2026;
+// extramarket.store copy comes from the delivered scope (no live-page check yet).
 /** All known case studies. Set `active: false` to pause one — it disappears from every page,
  *  sitemap, JSON-LD and the chat knowledge base (data + image are kept; flip it back to re-enable). */
 const ALL_CASES = [
@@ -156,6 +157,37 @@ const ALL_CASES = [
         'صمّمنا حول التشغيل: العمل يتقدّم والواجهة تتراجع. يبثّ البناء الڤيديو بكفاءة، ويبقى خفيفًا على شبكات الهاتف، ويمنح الحرفة مساحتها إلى جانب الأعمال — فيرى الزائر لا ما أُنجز فحسب، بل ما يستطيع صاحبه إنجازه.',
       outcome:
         'موقع أعمال يكون فيه العرضُ نفسه هو الواجهة — سريع الفتح، يسهل إرساله إلى عميلٍ محتمل، وسهل التحديث مع كل عملٍ جديد ومهارةٍ جديدة.',
+    },
+  },
+  {
+    slug: 'extramarket',
+    active: true,
+    domain: 'extramarket.store',
+    href: 'https://extramarket.store',
+    image: '/images/extramarket.png',
+    en: {
+      industry: 'Café · Drinks · Market',
+      tags: 'Loyalty · E-commerce · Social media',
+      summary:
+        'A loyalty card in the customer’s phone wallet, the market’s own online store with delivery and a choice of paying online or in cash, and an Instagram page run day to day — one system for a coffee, drinks and market spot in Majd al-Krum.',
+      challenge:
+        'A local market’s regulars, orders and audience lived in separate places: loyalty cards on paper or plastic that get lost, orders arriving by phone and messages, and an Instagram page that rarely got consistent attention. Nothing connected them, so each piece did less than it could.',
+      approach:
+        'We joined the three up. The loyalty card sits in Apple Wallet or Google Wallet on the customer’s phone, so there is nothing to carry and no app to download. The store is the market’s own rather than a marketplace listing, with delivery and a choice of paying online or in cash on delivery. And the Instagram page is run day to day, with content and growth aimed at bringing people to the store.',
+      outcome:
+        'One connected system the market owns — regulars rewarded from their phones, orders taken online, and a social page that keeps sending people to the store.',
+    },
+    ar: {
+      industry: 'قهوة · مشروبات · ماركت',
+      tags: 'ولاء العملاء · متجر إلكتروني · تواصل اجتماعي',
+      summary:
+        'بطاقة ولاءٍ داخل محفظة هاتف الزبون، ومتجرٌ إلكتروني خاص بالماركت مع توصيلٍ ودفعٍ إلكتروني أو نقدًا، وصفحة إنستغرام تُدار يوميًا — منظومة واحدة لمكانٍ يجمع القهوة والمشروبات والماركت في مجد الكروم.',
+      challenge:
+        'كان زبائن الماركت وطلباته وجمهوره في أماكن متفرّقة: بطاقات ولاءٍ ورقية أو بلاستيكية تضيع، وطلباتٌ تصل بالهاتف والرسائل، وصفحة إنستغرام لا تنال اهتمامًا منتظمًا. ولم يربط بينها شيء، فكان كلٌّ منها يُنجز أقلّ مما يستطيع.',
+      approach:
+        'ربطنا الأجزاء الثلاثة معًا. بطاقة الولاء تقيم في محفظة «آبل» أو «غوغل» على هاتف الزبون، فلا شيء يُحمَل ولا تطبيق يُنزَّل. والمتجر ملكٌ للماركت نفسه لا إدراجٌ في سوقٍ مشتركة، مع توصيلٍ وخيارٍ بين الدفع إلكترونيًا أو نقدًا عند الاستلام. وتُدار صفحة إنستغرام يومًا بيوم، بمحتوًى ونموٍّ غايتهما أن يأتي الناس إلى المتجر.',
+      outcome:
+        'منظومة واحدة مترابطة يملكها الماركت — زبائن دائمون يُكافَؤون من هواتفهم، وطلباتٌ تُستقبل عبر الإنترنت، وصفحةٌ اجتماعية لا تنقطع عن إرسال الناس إلى المتجر.',
     },
   },
 ] as const;

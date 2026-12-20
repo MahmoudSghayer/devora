@@ -5,7 +5,7 @@ describe('case studies', () => {
   it('only active cases are exposed (aldarb is paused)', () => {
     expect(CASES.every((c) => c.active)).toBe(true);
     expect(CASES.map((c) => c.slug)).not.toContain('aldarb');
-    expect(CASES.map((c) => c.slug)).toEqual(expect.arrayContaining(['zawiya', 'rabea', 'kareem']));
+    expect(CASES.map((c) => c.slug)).toEqual(expect.arrayContaining(['zawiya', 'rabea', 'kareem', 'extramarket']));
   });
   it('every active case has an image and bilingual copy', () => {
     for (const c of CASES) {

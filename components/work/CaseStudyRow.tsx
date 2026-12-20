@@ -1,4 +1,4 @@
-import {useTranslations} from 'next-intl';
+import {useLocale, useTranslations} from 'next-intl';
 import Container from '@/components/ui/Container';
 import Reveal from '@/components/motion/Reveal';
 import Parallax from '@/components/motion/Parallax';
@@ -17,10 +17,10 @@ export default function CaseStudyRow({
   reverse: boolean;
 }) {
   const w = useTranslations('work');
+  const locale = useLocale() === 'ar' ? 'ar' : 'en';
   const data = CASES[index];
+  const copy = data[locale];
   const num = String(index + 1).padStart(2, '0');
-  const tagsKey = `c${index + 1}_tags`;
-  const descKey = `c${index + 1}_d`;
 
   const image = (
     <Parallax speed={0.08} className="glass aspect-[4/3] rounded-card">
@@ -41,9 +41,9 @@ export default function CaseStudyRow({
       >
         {data.domain}
       </h2>
-      <p className="u-mono mt-3 font-mono text-xs text-faint">{w(tagsKey)}</p>
+      <p className="u-mono mt-3 font-mono text-xs text-faint">{copy.tags}</p>
       <p className="mt-5 max-w-[520px] text-base leading-[1.7] text-muted">
-        {w(descKey)}
+        {copy.summary}
       </p>
       <div className="mt-8 flex flex-wrap items-center gap-3">
         <Link

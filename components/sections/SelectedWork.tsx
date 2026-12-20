@@ -11,8 +11,8 @@ import {CASES} from '@/lib/site';
 
 /**
  * Section 5: the live client products (active CASES). Screenshot cards tilt with the
- * pointer and the image drifts with scroll; the one case without a capture
- * (kareem) is a typographic card with the same aspect ratio, so the grid never
+ * pointer and the image drifts with scroll; a case with no `image`
+ * is a typographic card with the same aspect ratio, so the grid never
  * shifts. Narrative copy is the localized CASES[i][locale] text.
  */
 export default function SelectedWork() {
