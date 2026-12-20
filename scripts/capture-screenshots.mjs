@@ -12,6 +12,7 @@ const shots = [
   {url: 'https://aldarb.co', path: 'public/images/aldarb.png'},
   {url: 'https://rabea.art', path: 'public/images/rabea.png'},
   {url: 'https://kareem.video', path: 'public/images/kareem.png'},
+  {url: 'https://extramarket.store', path: 'public/images/extramarket.png'},
 ];
 
 const only = process.argv.slice(2);
