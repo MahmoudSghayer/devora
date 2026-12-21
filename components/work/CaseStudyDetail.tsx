@@ -46,7 +46,7 @@ export default function CaseStudyDetail({
       <section className="border-b border-border">
         <Container className="pb-16 pt-[132px]">
           <Reveal>
-            <ArrowLink href="/work" label={w('detail_back')} />
+            <ArrowLink href="/work" label={w('detail_back')} back />
           </Reveal>
           <Reveal index={1}>
             <h1
